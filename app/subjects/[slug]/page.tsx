@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, Clock, Wallet } from "lucide-react";
+import { CheckCircle2, Clock, Wallet, MessageCircle } from "lucide-react";
+import TrackedLink from "@/components/TrackedLink";
 import { site } from "@/lib/site";
 
 export function generateStaticParams() {
   return site.subjects.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const subject = site.subjects.find((s) => s.slug === slug);
   if (!subject) return {};
@@ -17,10 +22,18 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
-export default async function SubjectPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function SubjectPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const subject = site.subjects.find((s) => s.slug === slug);
   if (!subject) notFound();
+
+  const waLink = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
+    `Hi! I would like to know more about ${subject.title}.`
+  )}`;
 
   return (
     <main className="bg-[#F7F5F0] py-20 md:py-28">
@@ -70,16 +83,17 @@ export default async function SubjectPage({ params }: { params: Promise<{ slug: 
           >
             Book a free trial
           </Link>
-          <a
-            href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
-              `Hi! I would like to know more about ${subject.title}.`
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-[#25D366] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#20BA5A]"
+
+          <TrackedLink
+            href={waLink}
+            event="whatsapp_click"
+            label={`subject_${subject.slug}`}
+            external
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#20BA5A]"
           >
+            <MessageCircle size={18} />
             WhatsApp us
-          </a>
+          </TrackedLink>
         </div>
       </div>
     </main>
