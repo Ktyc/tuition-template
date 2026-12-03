@@ -90,7 +90,7 @@ export default function Hero() {
           <div className="absolute -bottom-7 -left-5 max-w-[270px] rounded-xl border border-[#E8E2D7] bg-white p-5 shadow-xl md:-left-10">
 
             <p className="text-xs font-semibold uppercase tracking-widest text-[#B99A5B]">
-              The BrightPath Approach
+              The {site.name} Approach
             </p>
 
             <h3 className="mt-2 text-xl font-semibold text-[#17283F]">

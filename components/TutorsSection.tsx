@@ -88,7 +88,7 @@ export default function TutorsSection() {
           </div>
 
           <Link
-            href="/book-trial"
+            href="/tutors"
             className="inline-flex items-center gap-3 rounded-full bg-[#17283F] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#263D5B]"
           >
             Meet Our Team

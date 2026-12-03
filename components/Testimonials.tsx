@@ -50,7 +50,7 @@ export default function Testimonials() {
                 </p>
 
                 <p className="mt-1 text-xs uppercase tracking-wider text-[#9A927F]">
-                  BrightPath Community
+                  {site.name}
                 </p>
               </div>
             </div>
