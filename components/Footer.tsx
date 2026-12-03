@@ -1,7 +1,8 @@
 
 import Link from "next/link";
-import { ArrowUpRight, MapPin, Phone, Mail } from "lucide-react";
+import { ArrowUpRight, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { site } from "@/lib/site";
+
 
 export default function Footer() {
   return (
@@ -46,6 +47,7 @@ export default function Footer() {
           <div>
             <h3 className="mb-6 text-sm font-semibold uppercase tracking-wider text-[#D7BD83]">
               Get in Touch
+              
             </h3>
 
             <div className="flex flex-col gap-5 text-sm text-[#AEB9C8]">
@@ -64,6 +66,10 @@ export default function Footer() {
                 <Mail size={18} className="shrink-0 text-[#D7BD83]" />
                 {site.email}
               </a>
+              <div className="flex items-start gap-3">
+                <Clock size={18} className="mt-0.5 shrink-0 text-[#D7BD83]" />
+                <span>{site.hours}</span>
+              </div>
 
             </div>
           </div>
